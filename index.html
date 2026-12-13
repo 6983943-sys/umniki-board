@@ -1,0 +1,817 @@
+﻿<write_file>
+<path>index.html</path>
+<content><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆 Викторина «Умницы и умники»</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Segoe UI', system-ui, sans-serif;
+background: #0a0520;
+color: #e0f7fa;
+min-height: 100vh;
+overflow-x: hidden;
+position: relative;
+}
+/* Анимированный градиентный фон */
+body::before {
+content: '';
+position: fixed;
+inset: 0;
+background:
+radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+radial-gradient(circle at 80% 70%, rgba(245, 166, 35, 0.15) 0%, transparent 50%),
+radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+animation: bgMove 15s ease infinite;
+z-index: 0;
+}
+@keyframes bgMove {
+0%, 100% { transform: scale(1) rotate(0deg); }
+50% { transform: scale(1.1) rotate(5deg); }
+}
+/* Сетка */
+.grid-bg {
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+background-size: 50px 50px;
+z-index: 0;
+animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+from { background-position: 0 0; }
+to { background-position: 50px 50px; }
+}
+.container {
+position: relative;
+z-index: 1;
+max-width: 1200px;
+margin: 0 auto;
+padding: 30px 20px;
+}
+/* ===== HEADER ===== */
+header {
+text-align: center;
+padding: 40px 20px;
+margin-bottom: 40px;
+}
+.logo-icon {
+font-size: 80px;
+display: inline-block;
+animation: bounce 2s ease infinite;
+filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+}
+@keyframes bounce {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-15px); }
+}
+.main-title {
+font-size: clamp(36px, 7vw, 72px);
+font-weight: 900;
+background: linear-gradient(135deg, #00f0ff 0%, #a855f7 50%, #f5a623 100%);
+background-size: 200% 200%;
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: shimmer 4s ease infinite;
+margin: 20px 0 10px;
+letter-spacing: 2px;
+}
+@keyframes shimmer {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+.subtitle {
+font-size: clamp(14px, 2.5vw, 20px);
+color: #8fe8f2;
+letter-spacing: 4px;
+text-transform: uppercase;
+opacity: 0.8;
+}
+.subtitle span {
+color: #f5a623;
+font-weight: 700;
+}
+/* ===== СЧЁТЧИКИ КОМАНД ===== */
+.scores-section {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 25px;
+margin: 40px 0;
+}
+.score-card {
+position: relative;
+background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(0, 240, 255, 0.02));
+border: 2px solid rgba(0, 240, 255, 0.3);
+border-radius: 24px;
+padding: 30px;
+text-align: center;
+overflow: hidden;
+transition: all 0.4s;
+}
+.score-card::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: linear-gradient(45deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+transform: rotate(45deg);
+animation: shine 4s infinite;
+}
+@keyframes shine {
+0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.score-card:hover {
+transform: translateY(-8px);
+border-color: #00f0ff;
+box-shadow: 0 20px 50px rgba(0, 240, 255, 0.3);
+}
+.score-card.team2 {
+background: linear-gradient(135deg, rgba(245, 166, 35, 0.1), rgba(245, 166, 35, 0.02));
+border-color: rgba(245, 166, 35, 0.3);
+}
+.score-card.team2:hover {
+border-color: #f5a623;
+box-shadow: 0 20px 50px rgba(245, 166, 35, 0.3);
+}
+.team-label {
+font-size: 14px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: #8fe8f2;
+margin-bottom: 15px;
+position: relative;
+z-index: 1;
+}
+.score-card.team2 .team-label {
+color: #f5c77a;
+}
+.team-name-input {
+width: 100%;
+background: rgba(0, 0, 0, 0.3);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 10px;
+padding: 12px 15px;
+color: #fff;
+font-size: 16px;
+font-weight: 700;
+text-align: center;
+margin-bottom: 20px;
+transition: all 0.3s;
+position: relative;
+z-index: 1;
+}
+.team-name-input:focus {
+outline: none;
+border-color: #00f0ff;
+background: rgba(0, 0, 0, 0.5);
+}
+.score-card.team2 .team-name-input:focus {
+border-color: #f5a623;
+}
+.score-value {
+font-size: 72px;
+font-weight: 900;
+color: #00f0ff;
+line-height: 1;
+text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+position: relative;
+z-index: 1;
+}
+.score-card.team2 .score-value {
+color: #f5a623;
+text-shadow: 0 0 30px rgba(245, 166, 35, 0.5);
+}
+.score-label {
+font-size: 12px;
+letter-spacing: 2px;
+color: rgba(255, 255, 255, 0.5);
+margin-top: 10px;
+text-transform: uppercase;
+position: relative;
+z-index: 1;
+}
+/* ===== ФОРМА РЕГИСТРАЦИИ ===== */
+.register-section {
+background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(0, 240, 255, 0.05));
+border: 2px solid rgba(168, 85, 247, 0.3);
+border-radius: 24px;
+padding: 40px;
+margin: 40px 0;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.register-section::before {
+content: '📝';
+position: absolute;
+top: -20px;
+right: -20px;
+font-size: 120px;
+opacity: 0.1;
+}
+.register-title {
+font-size: 28px;
+font-weight: 900;
+margin-bottom: 10px;
+color: #fff;
+}
+.register-subtitle {
+color: #8fe8f2;
+margin-bottom: 30px;
+font-size: 15px;
+}
+.register-actions {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+position: relative;
+z-index: 1;
+}
+/* ===== КНОПКИ ===== */
+.btn {
+padding: 16px 32px;
+border-radius: 14px;
+font-weight: 800;
+font-size: 16px;
+text-decoration: none;
+cursor: pointer;
+border: none;
+transition: all 0.3s;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+letter-spacing: 1px;
+position: relative;
+overflow: hidden;
+}
+.btn::after {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+background: rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+transform: translate(-50%, -50%);
+transition: width 0.6s, height 0.6s;
+}
+.btn:active::after {
+width: 300px;
+height: 300px;
+}
+.btn-primary {
+background: linear-gradient(135deg, #00f0ff, #00a8cc);
+color: #0f2027;
+box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+}
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 35px rgba(0, 240, 255, 0.6);
+}
+.btn-secondary {
+background: rgba(255, 255, 255, 0.1);
+color: #fff;
+border: 2px solid rgba(255, 255, 255, 0.2);
+}
+.btn-secondary:hover {
+background: rgba(255, 255, 255, 0.2);
+border-color: #fff;
+transform: translateY(-3px);
+}
+.btn-gold {
+background: linear-gradient(135deg, #ffd700, #f5a623);
+color: #0f2027;
+box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+font-size: 18px;
+padding: 20px 50px;
+}
+.btn-gold:hover {
+transform: translateY(-3px) scale(1.02);
+box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+}
+/* ===== ЭТАПЫ ИГРЫ ===== */
+.stages-section {
+margin: 60px 0;
+}
+.section-title {
+font-size: 32px;
+font-weight: 900;
+text-align: center;
+margin-bottom: 40px;
+color: #fff;
+position: relative;
+}
+.section-title::after {
+content: '';
+display: block;
+width: 80px;
+height: 4px;
+background: linear-gradient(90deg, #00f0ff, #f5a623);
+margin: 15px auto 0;
+border-radius: 2px;
+}
+.stages-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+gap: 20px;
+}
+.stage-card {
+background: linear-gradient(135deg, rgba(15, 32, 39, 0.8), rgba(26, 48, 64, 0.6));
+border: 2px solid rgba(0, 240, 255, 0.2);
+border-radius: 18px;
+padding: 25px 20px;
+text-align: center;
+text-decoration: none;
+color: #e0f7fa;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+cursor: pointer;
+}
+.stage-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+transition: left 0.5s;
+}
+.stage-card:hover::before {
+left: 100%;
+}
+.stage-card:hover {
+transform: translateY(-5px);
+border-color: #00f0ff;
+box-shadow: 0 15px 40px rgba(0, 240, 255, 0.25);
+}
+.stage-icon {
+font-size: 48px;
+margin-bottom: 12px;
+display: block;
+filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3));
+}
+.stage-name {
+font-size: 16px;
+font-weight: 800;
+margin-bottom: 6px;
+color: #fff;
+}
+.stage-desc {
+font-size: 12px;
+color: #8fe8f2;
+opacity: 0.8;
+}
+.stage-number {
+position: absolute;
+top: 10px;
+right: 15px;
+font-size: 11px;
+font-weight: 900;
+color: rgba(0, 240, 255, 0.5);
+letter-spacing: 1px;
+}
+/* ===== СТАРТОВАЯ КНОПКА ===== */
+.start-section {
+text-align: center;
+margin: 60px 0;
+padding: 50px 30px;
+background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(245, 166, 35, 0.05));
+border: 2px solid rgba(255, 215, 0, 0.3);
+border-radius: 30px;
+position: relative;
+overflow: hidden;
+}
+.start-section::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at center, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 0.5; }
+50% { opacity: 1; }
+}
+.start-title {
+font-size: 36px;
+font-weight: 900;
+margin-bottom: 15px;
+color: #ffd700;
+position: relative;
+z-index: 1;
+}
+.start-subtitle {
+font-size: 16px;
+color: #e0f7fa;
+margin-bottom: 30px;
+position: relative;
+z-index: 1;
+}
+.start-btn-wrapper {
+position: relative;
+z-index: 1;
+}
+/* ===== FOOTER ===== */
+footer {
+text-align: center;
+padding: 30px 20px;
+color: rgba(255, 255, 255, 0.4);
+font-size: 13px;
+letter-spacing: 2px;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+margin-top: 60px;
+}
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+.container { padding: 20px 15px; }
+header { padding: 20px 10px; }
+.logo-icon { font-size: 60px; }
+.register-section { padding: 25px 20px; }
+.score-value { font-size: 56px; }
+.start-section { padding: 30px 20px; }
+.start-title { font-size: 26px; }
+.btn-gold { padding: 16px 35px; font-size: 16px; }
+}
+/* ===== МОДАЛЬНОЕ ОКНО ВСТУПЛЕНИЯ ===== */
+.intro-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.intro-modal .modal-body {
+  background: linear-gradient(135deg, #0f2027, #1a3040);
+  border: 3px solid #00f0ff;
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 750px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 80px rgba(0,240,255,0.4);
+  animation: modalIn 0.6s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.8) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.intro-modal .modal-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  display: block;
+  animation: bounce 2s infinite;
+}
+
+.intro-modal .modal-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #00f0ff;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.intro-modal .modal-text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #e0f7fa;
+  text-align: left;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(0,240,255,0.05);
+  border-left: 4px solid #00f0ff;
+  border-radius: 8px;
+}
+
+.intro-modal .modal-text b {
+  color: #f5a623;
+}
+
+.intro-modal .start-btn {
+  background: linear-gradient(135deg, #ffd700, #f5a623);
+  color: #0f2027;
+  border: none;
+  border-radius: 14px;
+  padding: 18px 50px;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+}
+
+.intro-modal .start-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(255,215,0,0.6);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="container">
+
+<!-- HEADER -->
+<header>
+<div class="logo-icon">🏆</div>
+<h1 class="main-title">УМНИЦЫ И УМНИКИ</h1>
+<div class="subtitle">
+Декада информатики · <span>Специальность «Оператор ЭВМ»</span> · 1 курс vs 3 курс
+</div>
+</header>
+
+<!-- СЧЁТЧИКИ КОМАНД -->
+<section class="scores-section">
+<div class="score-card">
+<div class="team-label">Команда 1 · 1 курс</div>
+<input type="text" class="team-name-input" id="name1" placeholder="Название команды" maxlength="30">
+<div class="score-value" id="score1">0</div>
+<div class="score-label">баллов</div>
+</div>
+<div class="score-card team2">
+<div class="team-label">Команда 2 · 3 курс</div>
+<input type="text" class="team-name-input" id="name2" placeholder="Название команды" maxlength="30">
+<div class="score-value" id="score2">0</div>
+<div class="score-label">баллов</div>
+</div>
+</section>
+
+<!-- РЕГИСТРАЦИЯ -->
+<section class="register-section">
+<div class="register-title">Регистрация команд</div>
+<div class="register-subtitle">Введите названия команд. Они будут отображаться на всех этапах игры.</div>
+<div class="register-actions">
+<button class="btn btn-primary" id="saveNames">Сохранить названия</button>
+<button class="btn btn-secondary" id="resetAll">Сбросить всё</button>
+</div>
+</section>
+
+<!-- ЭТАПЫ ИГРЫ -->
+<section class="stages-section">
+<h2 class="section-title">🎯 Этапы игры</h2>
+<div class="stages-grid">
+<a href="warmup.html" class="stage-card">
+<span class="stage-number">01</span>
+<span class="stage-icon">🔥</span>
+<div class="stage-name">Разминка</div>
+<div class="stage-desc">Быстрые вопросы на старт</div>
+</a>
+<a href="timequiz.html" class="stage-card">
+<span class="stage-number">02</span>
+<span class="stage-icon">⏱️</span>
+<div class="stage-name">Тайм-опрос</div>
+<div class="stage-desc">Вопросы на время</div>
+</a>
+<a href="guessword.html" class="stage-card">
+<span class="stage-number">03</span>
+<span class="stage-icon">💭</span>
+<div class="stage-name">Отгадай слово</div>
+<div class="stage-desc">Облако ассоциаций</div>
+</a>
+<a href="truefalse.html" class="stage-card">
+<span class="stage-number">04</span>
+<span class="stage-icon">✅</span>
+<div class="stage-name">Правда / Ложь</div>
+<div class="stage-desc">Верю — не верю</div>
+</a>
+<a href="gigatest.html" class="stage-card">
+<span class="stage-number">05</span>
+<span class="stage-icon">🧪</span>
+<div class="stage-name">Гигатест</div>
+<div class="stage-desc">Большой тест</div>
+</a>
+<a href="device.html" class="stage-card">
+<span class="stage-number">06</span>
+<span class="stage-icon">💻</span>
+<div class="stage-name">Устройства</div>
+<div class="stage-desc">Категории устройств</div>
+</a>
+<a href="riddle.html" class="stage-card">
+<span class="stage-number">07</span>
+<span class="stage-icon">🧩</span>
+<div class="stage-name">Заморочки</div>
+<div class="stage-desc">Расставь по порядку</div>
+</a>
+<a href="rebus.html" class="stage-card">
+<span class="stage-number">08</span>
+<span class="stage-icon">🖼️</span>
+<div class="stage-name">Ребусы</div>
+<div class="stage-desc">Разгадай картинки</div>
+</a>
+<a href="terms.html" class="stage-card">
+<span class="stage-number">09</span>
+<span class="stage-icon">📚</span>
+<div class="stage-name">Термины</div>
+<div class="stage-desc">Термины из информатики</div>
+</a>
+<a href="crossword.html" class="stage-card">
+<span class="stage-number">10</span>
+<span class="stage-icon">✏️</span>
+<div class="stage-name">Кроссворд</div>
+<div class="stage-desc">Слова пересекаются</div>
+</a>
+<a href="emoji.html" class="stage-card">
+<span class="stage-number">11</span>
+<span class="stage-icon">😀</span>
+<div class="stage-name">Эмодзи-шифр</div>
+<div class="stage-desc">Угадай по смайлам</div>
+</a>
+<a href="captains.html" class="stage-card">
+<span class="stage-number">12</span>
+<span class="stage-icon">👑</span>
+<div class="stage-name">Капитаны</div>
+<div class="stage-desc">Финальный раунд</div>
+
+<a href="board.html" class="stage-card">
+<span class="stage-number">Финиш</span>
+<span class="stage-icon">👑</span>
+<div class="stage-name">ДОСКА</div>
+<div class="stage-desc">Поделись впечатлениями</div>
+
+
+</a>
+</div>
+</section>
+<!-- БЛОК ЛЕГЕНДЫ -->
+<section class="legend-section" style="margin: 40px 0; padding: 35px; background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(255,107,107,0.05)); border: 2px solid rgba(245,166,35,0.4); border-radius: 20px; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: -20px; right: -20px; font-size: 100px; opacity: 0.1;">📜</div>
+  <h2 style="font-size: 26px; font-weight: 900; color: #f5a623; margin-bottom: 20px; text-align: center;">
+    📜 Легенда
+  </h2>
+  <div style="font-size: 17px; line-height: 1.8; color: #e0f7fa; text-align: left; position: relative; z-index: 1;">
+    <p style="margin-bottom: 15px;">
+      <b style="color: #ffd700;">⏰ 7:30 утра.</b> Будильник звонит третий раз. 
+      Иван открывает один глаз. На экране телефона — <b>12 пропущенных</b> от тимлида. 
+      <i style="color: #8fe8f2;">"Проект горит. Срочно на связь."</i>
+    </p>
+    <p style="margin-bottom: 15px;">
+      Иван вздыхает, тянется к чашке вчерашнего кофе и думает: 
+      <i style="color: #8fe8f2;">"Ну хоть сегодня-то всё будет нормально?"</i>
+    </p>
+    <p style="text-align: center; font-size: 20px; font-weight: 900; color: #ff6b6b; margin-top: 20px; padding: 15px; background: rgba(255,107,107,0.1); border-radius: 12px; border: 2px dashed rgba(255,107,107,0.4);">
+      ⚠️ Спойлер: не будет. ⚠️
+    </p>
+  </div>
+</section>
+<!-- СТАРТ -->
+<section class="start-section">
+<div class="start-title">🚀 Готовы начать?</div>
+<div class="start-subtitle">Сохраните названия команд и нажмите кнопку ниже</div>
+
+<div class="start-btn-wrapper">
+<a href="warmup.html" class="btn btn-gold" id="startBtn">▶ НАЧАТЬ ИГРУ</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ИГРА «УМНИЦЫ И УМНИКИ» · ОПЕРАТОР ЭВМ
+</footer>
+
+</div>
+
+<script>
+const NAMES_KEY = 'umniki_names';
+const SCORES_KEY = 'umniki_scores';
+
+function loadNames() {
+try {
+const n = JSON.parse(localStorage.getItem(NAMES_KEY));
+if (n && typeof n[1] === 'string' && typeof n[2] === 'string' && n[1] && n[2]) return n;
+} catch(e) {}
+return { 1: 'Команда 1', 2: 'Команда 2' };
+}
+
+function loadScores() {
+try {
+const s = JSON.parse(localStorage.getItem(SCORES_KEY));
+if (s && typeof s[1] === 'number' && typeof s[2] === 'number') return s;
+} catch(e) {}
+return { 1: 0, 2: 0 };
+}
+
+function saveNames() {
+const n1 = document.getElementById('name1').value.trim() || 'Команда 1';
+const n2 = document.getElementById('name2').value.trim() || 'Команда 2';
+localStorage.setItem(NAMES_KEY, JSON.stringify({ 1: n1, 2: n2 }));
+
+// Анимация сохранения
+const btn = document.getElementById('saveNames');
+const original = btn.innerHTML;
+btn.innerHTML = '✅ Сохранено!';
+btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+setTimeout(() => {
+btn.innerHTML = original;
+btn.style.background = '';
+}, 1500);
+}
+
+// Загрузка при старте
+const names = loadNames();
+const scores = loadScores();
+document.getElementById('name1').value = names[1] === 'Команда 1' ? '' : names[1];
+document.getElementById('name2').value = names[2] === 'Команда 2' ? '' : names[2];
+
+// Анимация счётчиков
+function animateCounter(el, target) {
+let current = 0;
+const step = Math.max(1, Math.floor(target / 30));
+const interval = setInterval(() => {
+current += step;
+if (current >= target) {
+current = target;
+clearInterval(interval);
+}
+el.textContent = current;
+}, 40);
+}
+
+setTimeout(() => {
+animateCounter(document.getElementById('score1'), scores[1]);
+animateCounter(document.getElementById('score2'), scores[2]);
+}, 500);
+
+// Обработчики
+document.getElementById('saveNames').addEventListener('click', saveNames);
+
+document.getElementById('resetAll').addEventListener('click', () => {
+if (confirm('Сбросить все результаты и названия команд? Это действие нельзя отменить.')) {
+localStorage.removeItem(NAMES_KEY);
+localStorage.removeItem(SCORES_KEY);
+document.getElementById('name1').value = '';
+document.getElementById('name2').value = '';
+document.getElementById('score1').textContent = '0';
+document.getElementById('score2').textContent = '0';
+
+const btn = document.getElementById('resetAll');
+const original = btn.innerHTML;
+btn.innerHTML = '🗑️ Сброшено!';
+setTimeout(() => { btn.innerHTML = original; }, 1500);
+}
+});
+
+// Enter в полях сохраняет
+document.querySelectorAll('.team-name-input').forEach(input => {
+input.addEventListener('keypress', (e) => {
+if (e.key === 'Enter') saveNames();
+});
+});
+
+// Автосохранение при изменении
+document.querySelectorAll('.team-name-input').forEach(input => {
+input.addEventListener('change', saveNames);
+});
+</script>
+<!-- МОДАЛЬНОЕ ОКНО ВСТУПЛЕНИЯ -->
+<div class="intro-modal" id="introModal">
+  <div class="modal-body">
+    <span class="modal-icon">🎙️</span>
+    <div class="modal-title">Внимание, команды!</div>
+    <div class="modal-text">
+      Добрый день, уважаемые участники! Сегодня у нас не просто викторина — 
+      сегодня мы <b>спасаем проект программиста Ивана</b>. Ему 22 года, он работает 
+      в стартапе <b>"КодМастер"</b>, и сегодня его ждёт настоящий ад. Дедлайн через 
+      несколько часов, а всё идёт наперекосяк.Он всю ночь работал и не спал со вчерашнего дня.<br><br>
+      Ваша задача — помочь Ивану пройти через все испытания. За каждый правильный 
+      ответ команда получает баллы. В конце мы узнаем, кто настоящий <b>умница и умник</b>!
+    </div>
+    <button class="start-btn" onclick="closeIntro()"> Понятно, начинаем!</button>
+  </div>
+</div>
+<script>
+function closeIntro() {
+  const modal = document.getElementById('introModal');
+  modal.style.opacity = '0';
+  modal.style.transition = 'opacity 0.4s';
+  setTimeout(() => { modal.style.display = 'none'; }, 400);
+}
+</script>
+</body>
+</html>
+</content>
+</write_file>
